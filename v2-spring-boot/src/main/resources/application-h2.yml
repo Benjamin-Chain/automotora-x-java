@@ -1,0 +1,6 @@
+# Perfil para probar la API sin instalar MySQL: base en memoria que se borra al cerrar.
+spring:
+  datasource:
+    url: jdbc:h2:mem:automotora;MODE=MySQL;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""

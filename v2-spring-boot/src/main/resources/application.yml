@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: automotora-x
+  datasource:
+    # Por defecto apunta al MySQL de compose.yaml (puerto 3307 para no chocar con la v1).
+    url: ${AUTOMOTORA_DB_URL:jdbc:mysql://localhost:3307/automotora}
+    username: ${AUTOMOTORA_DB_USER:automotora}
+    password: ${AUTOMOTORA_DB_PASSWORD:automotora}
+  jpa:
+    open-in-view: false
+    hibernate:
+      # El esquema lo crea Flyway; Hibernate solo verifica que las entidades coincidan.
+      ddl-auto: validate
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html

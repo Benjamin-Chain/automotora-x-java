@@ -10,7 +10,11 @@ Es mi primer proyecto grande: lo hice en julio de 2022, en 2.º de bachillerato,
 |---|---|
 | ![Pantalla de carga](docs/captura-carga.png) | ![Registro de clientes](docs/captura-registro.png) |
 
-## Stack
+## Versión 2 con Spring Boot
+
+En [`v2-spring-boot/`](v2-spring-boot/) está la misma idea rehecha en 2026 como API REST con Spring Boot 4, JPA/Hibernate, Flyway, Spring Security y pruebas contra MySQL con Testcontainers. Se levanta con `docker compose up --build` y se prueba desde Swagger UI.
+
+## Stack (v1)
 
 | Capa | Tecnologías |
 |---|---|
