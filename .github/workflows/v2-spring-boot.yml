@@ -6,9 +6,9 @@ on:
     paths:
       - 'v2-spring-boot/**'
       - '.github/workflows/v2-spring-boot.yml'
+  # En los PR corre siempre, sin filtro de rutas: main exige que pase antes del merge.
   pull_request:
-    paths:
-      - 'v2-spring-boot/**'
+    branches: [main]
   workflow_dispatch:
 
 permissions:
