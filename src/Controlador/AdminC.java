@@ -45,15 +45,14 @@ public class AdminC extends Conexion{
 			
 			con = getConexion();
 			
-			String sql = "SELECT * FROM Admin WHERE NombrePredeterminado= " + nombrePredeterminado + "";
+			String sql = "SELECT * FROM Admin WHERE NombrePredeterminado = ?";
 			pst = con.prepareStatement(sql);
+			pst.setString(1, nombrePredeterminado);
 			
 			rs = pst.executeQuery();
 			
 			if (rs.next()) {
 				
-				int cI = rs.getInt(1);
-				Cliente usu = new Cliente(rs.getInt(1));
 				return true;
 			
 			} else {

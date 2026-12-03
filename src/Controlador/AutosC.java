@@ -17,7 +17,7 @@ public class AutosC extends Conexion {
 
 		
 
-		String sql = "INSERT INTO autos(modelo,color,año,costo,estado) (?,?,?,?,?)";
+		String sql = "INSERT INTO autos(modelo,color,año,costo,estado) VALUES (?,?,?,?,?)";
 
 		try {
 			pst = con.prepareStatement(sql);
@@ -100,8 +100,9 @@ public class AutosC extends Conexion {
 		try {
 			
 			
-			String sql = "SELECT * FROM Vehiculo WHERE Matricula= " + matricula + "";
+			String sql = "SELECT * FROM autos WHERE matricula = ?";
 			pst = con.prepareStatement(sql);
+			pst.setInt(1, matricula);
 			
 			rs = pst.executeQuery();
 			

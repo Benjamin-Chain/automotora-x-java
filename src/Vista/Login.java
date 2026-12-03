@@ -336,18 +336,21 @@ public class Login extends JFrame {
 
 									if (consu.Buscar(Integer.parseInt(txtUC.getText())) == false) {
 
-										JOptionPane.showMessageDialog(null, "Se registro correctamente",
-												"Agregando a la base de datos", JOptionPane.INFORMATION_MESSAGE);
+										// El teléfono es opcional: si no tiene 8 o 9 dígitos se guarda 0.
+										int telefono = 0;
+										if (txtTC.getText().matches("\\d{8,9}")) {
+											telefono = Integer.parseInt(txtTC.getText());
+										}
 
-										consu.Registrar(Integer.parseInt(txtUC.getText()), txtNombre.getText(),
-												txtApellido.getText(), txtEmail.getText(), Integer.parseInt(null));
+										boolean registrado = consu.Registrar(Integer.parseInt(txtUC.getText()), txtNombre.getText(),
+												txtApellido.getText(), txtEmail.getText(), telefono);
 
-										if (txtTC.getText().length() == 8 || txtTC.getText().length() == 9) {
-
-											consu.Registrar(Integer.parseInt(txtUC.getText()), txtNombre.getText(),
-													txtApellido.getText(), txtEmail.getText(),
-													Integer.parseInt(txtTC.getText()));
-
+										if (registrado) {
+											JOptionPane.showMessageDialog(null, "Se registro correctamente",
+													"Agregando a la base de datos", JOptionPane.INFORMATION_MESSAGE);
+										} else {
+											JOptionPane.showMessageDialog(null, "No se pudo guardar en la base de datos",
+													"Intente de nuevo", JOptionPane.ERROR_MESSAGE);
 										}
 
 									} else {

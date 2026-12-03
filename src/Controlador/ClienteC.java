@@ -45,8 +45,9 @@ public class ClienteC extends Conexion {
 			
 			con = getConexion();
 			
-			String sql = "SELECT * FROM Cliente WHERE CI= " + CI + "";
+			String sql = "SELECT * FROM Cliente WHERE CI = ?";
 			pst = con.prepareStatement(sql);
+			pst.setInt(1, CI);
 			
 			rs = pst.executeQuery();
 			
@@ -131,10 +132,6 @@ public class ClienteC extends Conexion {
 			pst = con.prepareStatement(sql);
 
 			pst.setInt(1, cli.getCI());
-			pst.setString(2, cli.getNombre());
-			pst.setString(3, cli.getApellido());
-			pst.setString(4, cli.getEmail());
-			pst.setInt(5, cli.getTelefono());
 
 			rs = pst.executeQuery();
 
